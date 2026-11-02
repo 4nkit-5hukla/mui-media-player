@@ -1,5 +1,5 @@
-import { describe, it, expect } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { describe, it, expect, vi } from "vitest";
+import { render, screen, fireEvent } from "@testing-library/react";
 import { VideoPlayer } from "../components/VideoPlayer";
 import { AudioPlayer } from "../components/AudioPlayer";
 import { MediaPlayer } from "../components/MediaPlayer";
@@ -104,5 +104,18 @@ describe("Components Rendering", () => {
 
     expect(screen.getByText("Embedded Studio")).toBeInTheDocument();
     expect(screen.getAllByText("Item 1").length).toBeGreaterThan(0);
+  });
+});
+
+describe("VideoPlayer menus", () => {
+  it("styles the speed menu without passing style keys to the DOM", () => {
+    const consoleError = vi.spyOn(console, "error").mockImplementation(() => {});
+    render(<VideoPlayer src="https://example.com/test.mp4" title="Test Movie" />);
+
+    fireEvent.click(screen.getByRole("button", { name: "playback speed" }));
+
+    expect(screen.getByRole("menu")).toBeInTheDocument();
+    expect(consoleError.mock.calls.flat().join(" ")).not.toContain("React does not recognize");
+    consoleError.mockRestore();
   });
 });

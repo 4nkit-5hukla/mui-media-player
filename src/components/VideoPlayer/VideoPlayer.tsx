@@ -297,7 +297,7 @@ export const VideoPlayer: FC<VideoPlayerProps> = ({
           {headerActions}
 
           {onClose && (
-            <Tooltip title="Close" PopperProps={{ container: containerRef.current }}>
+            <Tooltip title="Close" slotProps={{ popper: { container: containerRef.current } }}>
               <IconButton
                 size="small"
                 onClick={onClose}
