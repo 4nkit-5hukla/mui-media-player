@@ -3,8 +3,10 @@ import { Box, Slider, Typography, Button, IconButton } from "@mui/material";
 import { resolveAccentColor } from "../../utils/theme";
 
 export const VideoContainer = styled(Box, {
-  shouldForwardProp: (prop) => prop !== "aspectRatio" && prop !== "isFullscreen",
-})<{ aspectRatio?: string; isFullscreen?: boolean }>(({ theme, aspectRatio, isFullscreen }) => ({
+  shouldForwardProp: (prop) =>
+    prop !== "aspectRatio" && prop !== "isFullscreen" && prop !== "ratio" && prop !== "maxHeight",
+})<{ aspectRatio?: string; isFullscreen?: boolean; ratio?: number | null; maxHeight?: string }>(
+  ({ theme, aspectRatio, isFullscreen, ratio, maxHeight = "85vh" }) => ({
   position: "relative",
   display: "flex",
   alignItems: "center",
@@ -14,9 +16,11 @@ export const VideoContainer = styled(Box, {
   overflow: "hidden",
   outline: "none",
   userSelect: "none",
-  width: "100%",
+  // A known ratio narrows the player so it hits maxHeight without letterboxing (portrait reels)
+  width: !isFullscreen && ratio ? `min(100%, calc(${maxHeight} * ${ratio}))` : "100%",
+  marginInline: "auto",
   aspectRatio: isFullscreen ? "unset" : aspectRatio === "auto" ? "auto" : aspectRatio || "16/9",
-  maxHeight: isFullscreen ? "100vh" : "85vh",
+  maxHeight: isFullscreen ? "100vh" : maxHeight,
   color: "#ffffff",
   "&:focus-visible": {
     boxShadow: `0 0 0 3px ${alpha(theme.palette.primary.main, 0.6)}`,
@@ -31,7 +35,8 @@ export const VideoContainer = styled(Box, {
     height: "100vh",
     borderRadius: 0,
   },
-}));
+  })
+);
 
 export const VideoElement = styled("video")({
   width: "100%",

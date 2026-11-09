@@ -5,8 +5,16 @@ import { PlaylistItem } from "../../types/playlist";
 export interface VideoPlayerProps extends BasePlayerProps {
   /** Video poster / thumbnail image URL */
   poster?: string;
-  /** Aspect ratio of player: '16/9', '4/3', '1/1', '21/9', 'auto', or CSS aspect-ratio */
+  /**
+   * Aspect ratio of player: '16/9', '4/3', '1/1', '21/9', '9/16', or 'auto' to follow the
+   * video's own dimensions once its metadata loads (16/9 until then)
+   */
   aspectRatio?: AspectRatio;
+  /**
+   * Tallest the player may grow while inline, as a number of px or any CSS length
+   * (default '85vh'). Tall videos shrink in width to fit instead of letterboxing.
+   */
+  maxHeight?: number | string;
   /** Callback when close button in top overlay is clicked */
   onClose?: () => void;
   /** Extra ReactNode buttons to show on top-right overlay */

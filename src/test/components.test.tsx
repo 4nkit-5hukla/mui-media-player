@@ -143,3 +143,20 @@ describe("VideoPlayer compact controls", () => {
     expect(screen.getByRole("slider", { name: "volume" })).toBeInTheDocument();
   });
 });
+
+describe("VideoPlayer aspect ratio", () => {
+  it("follows the video's own dimensions with aspectRatio='auto' and caps the height", () => {
+    const { container } = render(
+      <VideoPlayer src="https://example.com/reel.mp4" aspectRatio="auto" maxHeight={360} />
+    );
+    const video = container.querySelector("video") as HTMLVideoElement;
+    Object.defineProperty(video, "videoWidth", { value: 720 });
+    Object.defineProperty(video, "videoHeight", { value: 1280 });
+
+    fireEvent.loadedMetadata(video);
+
+    const player = screen.getByRole("region", { name: "Video Player" });
+    expect(getComputedStyle(player).aspectRatio).toBe("0.5625");
+    expect(getComputedStyle(player).width).toBe("min(100%, 202.5px)");
+  });
+});

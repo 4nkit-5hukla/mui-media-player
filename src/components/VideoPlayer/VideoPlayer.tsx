@@ -1,4 +1,4 @@
-import { FC, useEffect, useState } from "react";
+import { FC, SyntheticEvent, useEffect, useState } from "react";
 import {
   Box,
   CircularProgress,
@@ -30,6 +30,13 @@ import {
   CenterPlayButton,
 } from "./styled";
 
+// "9/16" → 0.5625, "1.5" → 1.5; anything else (e.g. "auto") → null
+const parseAspectRatio = (value: string): number | null => {
+  const [w, h = "1"] = value.split("/").map((part) => part.trim());
+  const ratio = Number(w) / Number(h);
+  return Number.isFinite(ratio) && ratio > 0 ? ratio : null;
+};
+
 export const VideoPlayer: FC<VideoPlayerProps> = ({
   src,
   poster,
@@ -41,6 +48,7 @@ export const VideoPlayer: FC<VideoPlayerProps> = ({
   defaultVolume = 1,
   defaultPlaybackRate = 1,
   aspectRatio = "16/9",
+  maxHeight = "85vh",
   preload = "metadata",
   playsInline = true,
   crossOrigin,
@@ -181,8 +189,21 @@ export const VideoPlayer: FC<VideoPlayerProps> = ({
   // Check if src is YouTube
   const youtubeId = extractYouTubeId(src);
 
+  // 'auto' follows the video's own width / height, read once its metadata loads
+  const [intrinsicRatio, setIntrinsicRatio] = useState<number | null>(null);
+  const handleLoadedMetadata = (e: SyntheticEvent<HTMLVideoElement>) => {
+    const { videoWidth, videoHeight } = e.currentTarget;
+    setIntrinsicRatio(videoWidth > 0 && videoHeight > 0 ? videoWidth / videoHeight : null);
+    mediaEventHandlers.onLoadedMetadata(e);
+  };
+  const isAutoRatio = aspectRatio === "auto";
+  const resolvedAspectRatio = isAutoRatio ? (intrinsicRatio ? String(intrinsicRatio) : "16/9") : aspectRatio;
+  const ratio = isAutoRatio ? intrinsicRatio : parseAspectRatio(aspectRatio);
+  const resolvedMaxHeight = typeof maxHeight === "number" ? `${maxHeight}px` : maxHeight;
+
   // When src changes, reload video
   useEffect(() => {
+    setIntrinsicRatio(null);
     if (mediaRef.current && !youtubeId) {
       mediaRef.current.load();
     }
@@ -192,7 +213,9 @@ export const VideoPlayer: FC<VideoPlayerProps> = ({
     return (
       <VideoContainer
         ref={containerRef}
-        aspectRatio={aspectRatio}
+        aspectRatio={isAutoRatio ? "16/9" : aspectRatio}
+        ratio={isAutoRatio ? 16 / 9 : ratio}
+        maxHeight={resolvedMaxHeight}
         isFullscreen={state.isFullscreen}
         sx={sx}
         className={className}
@@ -235,7 +258,9 @@ export const VideoPlayer: FC<VideoPlayerProps> = ({
       role="region"
       aria-label="Video Player"
       ref={containerRef}
-      aspectRatio={aspectRatio}
+      aspectRatio={resolvedAspectRatio}
+      ratio={ratio}
+      maxHeight={resolvedMaxHeight}
       isFullscreen={state.isFullscreen}
       onKeyDown={handleKeyDown}
       onMouseMove={showControls}
@@ -256,6 +281,7 @@ export const VideoPlayer: FC<VideoPlayerProps> = ({
         onClick={togglePlay}
         onDoubleClick={toggleFullscreen}
         {...mediaEventHandlers}
+        onLoadedMetadata={handleLoadedMetadata}
       >
         {/* Render native track elements if src provided */}
         {subtitles?.map((sub) =>

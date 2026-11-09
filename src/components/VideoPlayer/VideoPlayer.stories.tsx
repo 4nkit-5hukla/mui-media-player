@@ -47,13 +47,17 @@ const meta: Meta<typeof VideoPlayer> = {
     aspectRatio: {
       control: 'select',
       options: ['16/9', '4/3', '1/1', '21/9', 'auto'],
-      description: 'Aspect ratio container sizing'
+      description: "Aspect ratio container sizing; 'auto' follows the video's own dimensions"
     },
     autoPlay: { control: 'boolean' },
     muted: { control: 'boolean' },
     loop: { control: 'boolean' },
     disablePiP: { control: 'boolean' },
     disableFullscreen: { control: 'boolean' },
+    maxHeight: {
+      control: 'text',
+      description: 'Tallest inline height (px number or CSS length); tall videos narrow to fit'
+    },
     compactControls: {
       control: 'boolean',
       description: 'Minimal control bar while inline; full bar in fullscreen'
