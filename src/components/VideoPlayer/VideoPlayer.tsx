@@ -68,6 +68,7 @@ export const VideoPlayer: FC<VideoPlayerProps> = ({
   disableKeyboard = false,
   disablePiP = false,
   disableFullscreen = false,
+  compactControls = false,
   hideControlsTimeout = 2500,
   speedOptions,
   playlist: explicitPlaylist,
@@ -383,6 +384,7 @@ export const VideoPlayer: FC<VideoPlayerProps> = ({
         accentColor={accentColor}
         disablePiP={disablePiP}
         disableFullscreen={disableFullscreen}
+        compact={compactControls && !state.isFullscreen}
         hasNext={hasNext}
         hasPrev={hasPrev}
         showPlaylistControls={showPlaylistControls || hasPlaylist}

@@ -54,6 +54,10 @@ const meta: Meta<typeof VideoPlayer> = {
     loop: { control: 'boolean' },
     disablePiP: { control: 'boolean' },
     disableFullscreen: { control: 'boolean' },
+    compactControls: {
+      control: 'boolean',
+      description: 'Minimal control bar while inline; full bar in fullscreen'
+    },
     disableKeyboard: { control: 'boolean' }
   }
 }
@@ -72,6 +76,21 @@ export const Default: Story = {
   },
   render: (args) => (
     <Box sx={{ maxWidth: 860, mx: 'auto' }}>
+      <VideoPlayer {...args} />
+    </Box>
+  )
+}
+
+export const CompactControls: Story = {
+  args: {
+    src: sampleVideoUrl,
+    poster: samplePoster,
+    aspectRatio: '16/9',
+    accentColor: 'primary',
+    compactControls: true
+  },
+  render: (args) => (
+    <Box sx={{ maxWidth: 320, mx: 'auto' }}>
       <VideoPlayer {...args} />
     </Box>
   )

@@ -49,6 +49,8 @@ export interface VideoControlsProps {
   accentColor?: string;
   disablePiP?: boolean;
   disableFullscreen?: boolean;
+  /** Render only the essential controls (seekbar, play/pause, mute, time, fullscreen) */
+  compact?: boolean;
   hasNext?: boolean;
   hasPrev?: boolean;
   showPlaylistControls?: boolean;
@@ -84,6 +86,7 @@ export const VideoControls: FC<VideoControlsProps> = ({
   accentColor,
   disablePiP = false,
   disableFullscreen = false,
+  compact = false,
   hasNext = false,
   hasPrev = false,
   showPlaylistControls = false,
@@ -112,9 +115,9 @@ export const VideoControls: FC<VideoControlsProps> = ({
   const [subtitlesAnchorEl, setSubtitlesAnchorEl] = useState<null | HTMLElement>(null);
   const [audioTrackAnchorEl, setAudioTrackAnchorEl] = useState<null | HTMLElement>(null);
 
-  const hasSubtitles = subtitles && subtitles.length > 0;
+  const hasSubtitles = !compact && subtitles && subtitles.length > 0;
   const isSubtitleActive = Boolean(activeSubtitleId);
-  const hasMultipleAudioTracks = audioTracks && audioTracks.length > 1;
+  const hasMultipleAudioTracks = !compact && audioTracks && audioTracks.length > 1;
 
   const renderVolumeIcon = () => {
     if (state.isMuted || state.volume === 0) {
@@ -183,7 +186,7 @@ export const VideoControls: FC<VideoControlsProps> = ({
         {/* Left Controls */}
         <Box sx={{ display: "flex", alignItems: "center", gap: 0.5 }}>
           {/* Previous Track button (if playlist enabled) */}
-          {showPlaylistControls && onPrev && (
+          {!compact && showPlaylistControls && onPrev && (
             <Tooltip title="Previous" slotProps={{ popper: { container: containerEl } }}>
               <span>
                 <IconButton
@@ -215,7 +218,7 @@ export const VideoControls: FC<VideoControlsProps> = ({
           </Tooltip>
 
           {/* Next Track button (if playlist enabled) */}
-          {showPlaylistControls && onNext && (
+          {!compact && showPlaylistControls && onNext && (
             <Tooltip title="Next" slotProps={{ popper: { container: containerEl } }}>
               <span>
                 <IconButton
@@ -231,41 +234,45 @@ export const VideoControls: FC<VideoControlsProps> = ({
             </Tooltip>
           )}
 
-          {/* Restart */}
-          <Tooltip title="Restart (0)" slotProps={{ popper: { container: containerEl } }}>
-            <IconButton
-              size="small"
-              onClick={onRestart}
-              aria-label="restart"
-              sx={{ color: "#ffffff" }}
-            >
-              <ReplayRounded fontSize="small" />
-            </IconButton>
-          </Tooltip>
+          {!compact && (
+            <>
+              {/* Restart */}
+              <Tooltip title="Restart (0)" slotProps={{ popper: { container: containerEl } }}>
+                <IconButton
+                  size="small"
+                  onClick={onRestart}
+                  aria-label="restart"
+                  sx={{ color: "#ffffff" }}
+                >
+                  <ReplayRounded fontSize="small" />
+                </IconButton>
+              </Tooltip>
 
-          {/* Rewind 10s */}
-          <Tooltip title="Rewind 10s (j / ←)" slotProps={{ popper: { container: containerEl } }}>
-            <IconButton
-              size="small"
-              onClick={() => onSkip(-10)}
-              aria-label="rewind 10 seconds"
-              sx={{ color: "#ffffff" }}
-            >
-              <Replay10Rounded fontSize="small" />
-            </IconButton>
-          </Tooltip>
+              {/* Rewind 10s */}
+              <Tooltip title="Rewind 10s (j / ←)" slotProps={{ popper: { container: containerEl } }}>
+                <IconButton
+                  size="small"
+                  onClick={() => onSkip(-10)}
+                  aria-label="rewind 10 seconds"
+                  sx={{ color: "#ffffff" }}
+                >
+                  <Replay10Rounded fontSize="small" />
+                </IconButton>
+              </Tooltip>
 
-          {/* Forward 10s */}
-          <Tooltip title="Forward 10s (l / →)" slotProps={{ popper: { container: containerEl } }}>
-            <IconButton
-              size="small"
-              onClick={() => onSkip(10)}
-              aria-label="forward 10 seconds"
-              sx={{ color: "#ffffff" }}
-            >
-              <Forward10Rounded fontSize="small" />
-            </IconButton>
-          </Tooltip>
+              {/* Forward 10s */}
+              <Tooltip title="Forward 10s (l / →)" slotProps={{ popper: { container: containerEl } }}>
+                <IconButton
+                  size="small"
+                  onClick={() => onSkip(10)}
+                  aria-label="forward 10 seconds"
+                  sx={{ color: "#ffffff" }}
+                >
+                  <Forward10Rounded fontSize="small" />
+                </IconButton>
+              </Tooltip>
+            </>
+          )}
 
           {/* Volume Control */}
           <Box sx={{ display: "flex", alignItems: "center", gap: 0.5, ml: 0.5 }}>
@@ -283,21 +290,23 @@ export const VideoControls: FC<VideoControlsProps> = ({
               </IconButton>
             </Tooltip>
 
-            <VolumeSlider
-              size="small"
-              min={0}
-              max={100}
-              value={state.isMuted ? 0 : Math.round(state.volume * 100)}
-              onChange={onVolumeChange}
-              aria-label="volume"
-            />
+            {!compact && (
+              <VolumeSlider
+                size="small"
+                min={0}
+                max={100}
+                value={state.isMuted ? 0 : Math.round(state.volume * 100)}
+                onChange={onVolumeChange}
+                aria-label="volume"
+              />
+            )}
           </Box>
 
           {/* Time Display */}
           <Typography
             variant="caption"
             sx={{
-              ml: 1.5,
+              ml: compact ? 0.5 : 1.5,
               color: "#ffffff",
               fontSize: "0.8rem",
               fontVariantNumeric: "tabular-nums",
@@ -432,7 +441,7 @@ export const VideoControls: FC<VideoControlsProps> = ({
           )}
 
           {/* Playlist drawer toggle button */}
-          {onTogglePlaylistDrawer && (
+          {!compact && onTogglePlaylistDrawer && (
             <Tooltip title="Playlist" slotProps={{ popper: { container: containerEl } }}>
               <IconButton
                 size="small"
@@ -445,42 +454,46 @@ export const VideoControls: FC<VideoControlsProps> = ({
             </Tooltip>
           )}
 
-          {/* Speed Selector */}
-          <Tooltip title="Playback Speed" slotProps={{ popper: { container: containerEl } }}>
-            <SpeedMenuButton
-              size="small"
-              onClick={(e: MouseEvent<HTMLButtonElement>) => setSpeedAnchorEl(e.currentTarget)}
-              aria-label="playback speed"
-            >
-              {state.playbackRate === 1 ? "1x" : `${state.playbackRate}x`}
-            </SpeedMenuButton>
-          </Tooltip>
+          {!compact && (
+            <>
+              {/* Speed Selector */}
+              <Tooltip title="Playback Speed" slotProps={{ popper: { container: containerEl } }}>
+                <SpeedMenuButton
+                  size="small"
+                  onClick={(e: MouseEvent<HTMLButtonElement>) => setSpeedAnchorEl(e.currentTarget)}
+                  aria-label="playback speed"
+                >
+                  {state.playbackRate === 1 ? "1x" : `${state.playbackRate}x`}
+                </SpeedMenuButton>
+              </Tooltip>
 
-          <Menu
-            container={containerEl}
-            anchorEl={speedAnchorEl}
-            open={Boolean(speedAnchorEl)}
-            onClose={() => setSpeedAnchorEl(null)}
-            anchorOrigin={{ vertical: "top", horizontal: "center" }}
-            transformOrigin={{ vertical: "bottom", horizontal: "center" }}
-            slotProps={{ paper: menuPaperProps }}
-          >
-            {speedOptions.map((rate) => (
-              <MenuItem
-                key={rate}
-                selected={state.playbackRate === rate}
-                onClick={() => {
-                  onSpeedSelect(rate);
-                  setSpeedAnchorEl(null);
-                }}
+              <Menu
+                container={containerEl}
+                anchorEl={speedAnchorEl}
+                open={Boolean(speedAnchorEl)}
+                onClose={() => setSpeedAnchorEl(null)}
+                anchorOrigin={{ vertical: "top", horizontal: "center" }}
+                transformOrigin={{ vertical: "bottom", horizontal: "center" }}
+                slotProps={{ paper: menuPaperProps }}
               >
-                {rate}x
-              </MenuItem>
-            ))}
-          </Menu>
+                {speedOptions.map((rate) => (
+                  <MenuItem
+                    key={rate}
+                    selected={state.playbackRate === rate}
+                    onClick={() => {
+                      onSpeedSelect(rate);
+                      setSpeedAnchorEl(null);
+                    }}
+                  >
+                    {rate}x
+                  </MenuItem>
+                ))}
+              </Menu>
+            </>
+          )}
 
           {/* PiP Button */}
-          {!disablePiP && (
+          {!compact && !disablePiP && (
             <Tooltip
               title={state.isPiP ? "Exit PiP (p)" : "Picture in Picture (p)"}
               slotProps={{ popper: { container: containerEl } }}

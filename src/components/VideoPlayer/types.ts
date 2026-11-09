@@ -13,6 +13,12 @@ export interface VideoPlayerProps extends BasePlayerProps {
   headerActions?: ReactNode;
   /** Extra ReactNode controls to show on bottom control bar */
   extraControls?: ReactNode;
+  /**
+   * Show a minimal control bar (seekbar, play/pause, mute, time, fullscreen) while the
+   * player is inline; the full bar returns in fullscreen. Useful in tight spaces such as
+   * chat bubbles or cards (default false)
+   */
+  compactControls?: boolean;
   /** Controls hide timeout in ms (default 2500) */
   hideControlsTimeout?: number;
   /** Custom playback speeds to show in speed menu */

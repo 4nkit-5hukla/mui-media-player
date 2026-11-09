@@ -119,3 +119,27 @@ describe("VideoPlayer menus", () => {
     consoleError.mockRestore();
   });
 });
+
+describe("VideoPlayer compact controls", () => {
+  it("shows only the essential controls while inline", () => {
+    render(<VideoPlayer src="https://example.com/test.mp4" compactControls />);
+
+    expect(screen.getByRole("button", { name: "play" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "mute" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "toggle fullscreen" })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "restart" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "rewind 10 seconds" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "forward 10 seconds" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "playback speed" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "picture in picture" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("slider", { name: "volume" })).not.toBeInTheDocument();
+  });
+
+  it("keeps the full control bar by default", () => {
+    render(<VideoPlayer src="https://example.com/test.mp4" />);
+
+    expect(screen.getByRole("button", { name: "restart" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "playback speed" })).toBeInTheDocument();
+    expect(screen.getByRole("slider", { name: "volume" })).toBeInTheDocument();
+  });
+});

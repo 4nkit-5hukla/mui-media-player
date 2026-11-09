@@ -20,6 +20,7 @@
   - **Subtitles & Closed Captions**: High-contrast styled subtitle overlay supporting WebVTT (`.vtt`), SubRip (`.srt`), or inline cues with multi-language switching menu (English, Spanish, French, etc. or Off).
   - **Multiple Audio Tracks**: Switch between alternative audio streams (e.g. Original 5.1, Director's Commentary, Dubbed languages).
   - Smooth auto-hiding controls (2.5s inactivity timeout), interactive scrubber with live buffer indicator, PiP (Picture-in-Picture), Fullscreen API, playback speed selector (0.25x – 2x), and YouTube embed support.
+  - **Compact Controls**: `compactControls` trims the bar to seekbar, play/pause, mute, time and fullscreen while inline (chat bubbles, cards); the full bar returns in fullscreen.
 - 🎵 **AudioPlayer with Synchronized Lyrics & WaveSurfer**:
   - **ID3 Tag Auto-Extraction**: Automatically extracts embedded album artwork (APIC) and lyrics (USLT/SYLT) from audio files or remote URLs using zero-dependency HTTP range requests.
   - **Synchronized Lyrics (Karaoke Mode)**: Real-time active lyric highlighting with smooth auto-scroll to the current singing line and click-to-seek functionality.
