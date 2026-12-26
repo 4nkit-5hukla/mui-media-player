@@ -9,6 +9,7 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-Ready-blue.svg)](https://www.typescriptlang.org/)
 [![React](https://img.shields.io/badge/React-18%20%7C%2019-61dafb.svg)](https://react.dev/)
 [![MUI](https://img.shields.io/badge/MUI-v5%20%7C%20v6%20%7C%20v7%20%7C%20v9-007fff.svg)](https://mui.com/)
+[![Buy me a coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/4nkit5hukla)
 
 📖 <a href="https://4nkit-5hukla.github.io/mui-media-player/" target="_blank" rel="noopener noreferrer">**View Live Interactive Storybook Documentation**</a>
 
@@ -209,6 +210,14 @@ npm run build-storybook
 - **`.github/workflows/ci.yml`**: Matrix builds across Node 18.x, 20.x, and 22.x running type checks, Vitest test suites, library build, and Storybook build.
 - **`.github/workflows/deploy-storybook.yml`**: Automatically builds and publishes Storybook to GitHub Pages on every push to `main`.
 - **`.github/workflows/publish-npm.yml`**: Automates verification, build, and publishing to npm upon new release tags (`v*.*.*`) or manual workflow dispatch.
+
+---
+
+## ☕ Support
+
+`mui-media-player` is free and open source. If it saves you some work, you can buy me a coffee to help me keep fixing bugs and adding features.
+
+[![Buy me a coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/4nkit5hukla)
 
 ---
 
